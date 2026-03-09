@@ -12,6 +12,8 @@ import TeacherAddDelete from "./assets/pages/Dashboard/Pages/TeacherAddDelete";
 import AdminAddDelete from "./assets/pages/Dashboard/Pages/AdminAddDelete";
 import FillHostelVisit from "./assets/pages/Dashboard/Pages/FillHostelVisit";
 import SubmissionTeacher from "./assets/pages/Dashboard/Pages/SubmissiomTeacher";
+import ReportTeacher from "./assets/pages/Dashboard/Pages/ReportTeacher";
+import ForwardComplaints from "./assets/pages/Dashboard/Pages/ForwardComplaints";
 
 function App() {
   return (
@@ -28,6 +30,10 @@ function App() {
       <Route path="/Admin-AddDelete" element={<AdminAddDelete />} />
       <Route path="/fill-report" element={<FillHostelVisit />} />
       <Route path="/submission-report" element={<SubmissionTeacher />} />
+      <Route path="/view-report" element={<ReportTeacher />} />
+      <Route path="/foreard-cmp" element={<ForwardComplaints />} />
+
+
       
       
 

@@ -16,6 +16,10 @@ const TeacherDashboard = () => {
   const SubmissionDetails = ()=> {
     navigate("/submission-report")
   }
+
+  const ReportDetails = ()=> {
+    navigate("/view-report")
+  }
   
 
 
@@ -79,7 +83,7 @@ const TeacherDashboard = () => {
               <p>Your overall report</p>
             </div>
             </div>
-            <button className="flex items-center justify-between ">Start <span><FaArrowRight /></span></button>
+            <button className="flex items-center justify-between" onClick={ReportDetails}>Start <span><FaArrowRight /></span></button>
             
           </div>
         </div>

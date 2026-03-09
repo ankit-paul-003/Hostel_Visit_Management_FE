@@ -110,6 +110,10 @@ const TeacherAddDelete = () => {
                  </div>   
                 
 
+                 <div className='flex mt-10  justify-center md:hidden'>
+   <button className='bg-gray-400 rounded-md text-[20px] px-3 py-1 cursor-pointer ' onClick={backToAdminDash}>Go Back</button>
+</div>
+
 
             </div>
         </div>

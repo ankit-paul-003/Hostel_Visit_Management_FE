@@ -37,7 +37,7 @@ const FillHostelVisit = () => {
 
 
     <div className=' flex items-center justify-between'>
-            <div className='shadow-[0_4px_6px_-1px_rgba(0,0,0,0.2)] rounded-md cursor-pointer text-[30px] md:text-[60px]'><IoMdArrowRoundBack onClick={backToTeacherDash}/></div>
+            <div className='shadow-[0_4px_6px_-1px_rgba(0,0,0,0.2)] rounded-md cursor-pointer text-[30px] md:text-[60px] hidden md:inline'><IoMdArrowRoundBack onClick={backToTeacherDash}/></div>
             <div className='flex-1 text-center font-bold text-[#1F4B5E] md:text-[50px]'>Fill Hostel Visit Report Form</div>
     </div>
 
@@ -114,8 +114,16 @@ const FillHostelVisit = () => {
                 <div className='flex justify-center '>
                     <button className='bg-white mt-8 border border-blue-800 rounded-[30px] px-5 py-2 cursor-pointer text-blue-800 text-[30px] font-bold transition duration-300 ease-in-out hover:scale-110'>Submit</button>
                 </div>
+
+
+                <div className='flex mt-10  justify-center md:hidden'>
+   <button className='bg-gray-400 rounded-md text-[20px] px-3 py-1 cursor-pointer ' onClick={backToTeacherDash}>Go Back</button>
+</div>
         </div>
     </div>
+
+
+    
 
 
     </main>

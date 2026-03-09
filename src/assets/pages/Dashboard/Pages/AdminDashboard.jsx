@@ -16,6 +16,10 @@ const AdminDashboard = () => {
   const goToAdminAddDelete = () => {
     navigate("/Admin-AddDelete")
   };
+
+  const goToComplaint = ()=>{
+    navigate("/foreard-cmp")
+  }
   
 
 
@@ -75,7 +79,7 @@ const AdminDashboard = () => {
             <span className="card-number">4</span>
             <h3>Complaints</h3>
             <p>Forward complaint</p>
-            <button>Start Now →</button>
+            <button onClick={goToComplaint}>Start Now →</button>
           </div>
         </div>
 
