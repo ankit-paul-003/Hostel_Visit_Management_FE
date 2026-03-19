@@ -1,9 +1,8 @@
 import React from 'react'
-import {LoggedInHeaderAndSideBar} from '../../../componants/LoggedInHeaderAndSideBar'
 import { FaSearch, FaUserAlt } from 'react-icons/fa'
-import logo from "../../../photos/logo.png";
 import { IoMdArrowRoundBack } from "react-icons/io";
 import { useNavigate } from 'react-router-dom';
+import { AdminHeader } from '../../../componants/AdminHeader';
 
 
 
@@ -15,22 +14,7 @@ const TeacherAddDelete = () => {
     }
 
   return (
-    <div>
-        <LoggedInHeaderAndSideBar />
-
-        <main className="dashboard-main">
-
-        
-        <div className="dashboard-topbar">
-          <div className="w-[50px] md:w-[100px]"><img src={logo} alt="Logo" /></div>
-          <h1 className="text-center text-[15px] md:text-[35px]">
-        Hostel Inspection Management System
-      </h1>
-          <div className="profile"><FaUserAlt />
-          {/* <span className="">Dipta Mukherjee</span> */}
-          </div>
-        </div>
-        <hr className="border-0 h-1 bg-gray-300 my-4" />
+    <AdminHeader>
 
 
         <div className=' flex items-center justify-between'>
@@ -119,8 +103,7 @@ const TeacherAddDelete = () => {
         </div>
 
 
-       </main> 
-    </div>
+        </AdminHeader>
   )
 }
 

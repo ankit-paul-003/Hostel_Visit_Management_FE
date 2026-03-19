@@ -1,9 +1,8 @@
 import React from 'react'
-import { TeacherLoggedInHeaderAndSideBar } from '../../../componants/LoggedInHeaderAndSideBar'
-import { FaCloudDownloadAlt, FaUserAlt } from 'react-icons/fa'
-import logo from "../../../photos/logo.png";
+import { FaCloudDownloadAlt } from 'react-icons/fa'
 import { IoMdArrowRoundBack, IoMdArrowRoundForward } from 'react-icons/io';
 import { useNavigate } from 'react-router-dom';
+import { TeacherHeader } from '../../../componants/TeacherHeader';
 
 
 const SubmissionTeacher = () => {
@@ -16,24 +15,7 @@ const SubmissionTeacher = () => {
 
 
   return (
-    <div>
-        <div className="dashboard-layout">
-
-<TeacherLoggedInHeaderAndSideBar />
-
-  {/* Main Content */}
-  <main className="dashboard-main">
-
-  <div className="dashboard-topbar">
-      <div className="w-[50px] md:w-[100px]"><img src={logo} alt="Logo" /></div>
-      <h1 className="text-center text-[15px] md:text-[35px]">
-    Hostel Inspection Management System
-  </h1>
-      <div className="profile"><FaUserAlt />
-      {/* <span className="">Dipta Mukherjee</span> */}
-      </div>
-    </div>
-    <hr className="border-0 h-1 bg-gray-300 my-4" />
+    <TeacherHeader>
 
 
     <div className=' flex items-center justify-between'>
@@ -84,11 +66,7 @@ const SubmissionTeacher = () => {
 </div>
 
 
-    </main>
-    </div>
-
-
-    </div>
+</TeacherHeader>
   )
 }
 

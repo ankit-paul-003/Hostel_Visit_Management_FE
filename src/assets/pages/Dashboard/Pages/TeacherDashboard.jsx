@@ -4,6 +4,8 @@ import { TeacherLoggedInHeaderAndSideBar } from "../../../componants/LoggedInHea
 import { useNavigate } from "react-router-dom";
 import { IoFileTrayStacked } from "react-icons/io5";
 import { MdPendingActions, MdReport } from "react-icons/md";
+import { Link } from "react-router-dom";
+import { TeacherHeader } from "../../../componants/TeacherHeader";
 
 
 const TeacherDashboard = () => {
@@ -24,23 +26,25 @@ const TeacherDashboard = () => {
 
 
   return (
-    <div className="dashboard-layout">
+    // <div className="dashboard-layout">
 
-    <TeacherLoggedInHeaderAndSideBar />
+    // <TeacherLoggedInHeaderAndSideBar />
 
-      {/* Main Content */}
-      <main className="dashboard-main">
+    //   {/* Main Content */}
+    //   <main className="dashboard-main">
 
-      <div className="dashboard-topbar">
-          <div className="w-[50px] md:w-[100px]"><img src={logo} alt="Logo" /></div>
-          <h1 className="text-center text-[15px] md:text-[35px]">
-        Hostel Inspection Management System
-      </h1>
-          <div className="profile"><FaUserAlt />
-          {/* <span className="">Dipta Mukherjee</span> */}
-          </div>
-        </div>
-        <hr className="border-0 h-1 bg-gray-300 my-4" />
+    //   <div className="dashboard-topbar">
+    //       <Link to="/teacher-dashboard"> <div className="w-[50px] md:w-[100px]"><img src={logo} alt="Logo" /></div></Link>
+    //       <h1 className="text-center text-[15px] md:text-[35px]">
+    //     Hostel Inspection Management System
+    //   </h1>
+    //       <div className="profile"><FaUserAlt />
+    //       {/* <span className="">Dipta Mukherjee</span> */}
+    //       </div>
+    //     </div>
+    //     <hr className="border-0 h-1 bg-gray-300 my-4" />
+
+    <TeacherHeader>
 
 
         <h1 className="text-[50px]  dashboard-title">Dashboard</h1>
@@ -98,8 +102,10 @@ const TeacherDashboard = () => {
           </div>
         </div>
 
-      </main>
-    </div>
+        </TeacherHeader>
+
+    //   </main>
+    // </div>
   );
 };
 

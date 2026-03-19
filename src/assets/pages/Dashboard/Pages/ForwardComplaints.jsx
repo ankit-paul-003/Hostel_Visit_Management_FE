@@ -1,9 +1,7 @@
 import React from 'react'
-import {LoggedInHeaderAndSideBar} from '../../../componants/LoggedInHeaderAndSideBar'
-import { FaSearch, FaUserAlt } from 'react-icons/fa'
-import logo from "../../../photos/logo.png";
 import { IoMdArrowRoundBack } from "react-icons/io";
 import { useNavigate } from 'react-router-dom';
+import { AdminHeader } from '../../../componants/AdminHeader';
 import { LuForward } from "react-icons/lu";
 
 
@@ -16,21 +14,7 @@ const ForwardComplaints = () => {
     }
 
   return (
-    <div>
-        <LoggedInHeaderAndSideBar />
-
-        <main className="dashboard-main">
-
-        
-        <div className="dashboard-topbar">
-          <div className="w-[50px] md:w-[100px]"><img src={logo} alt="Logo" /></div>
-          <h1 className="text-center text-[15px] md:text-[35px]">
-        Hostel Inspection Management System
-      </h1>
-          <div className="profile"><FaUserAlt />
-          </div>
-        </div>
-        <hr className="border-0 h-1 bg-gray-300 my-4" />
+    <AdminHeader>
 
         <div className=' flex items-center justify-between'>
             <div className='shadow-[0_4px_6px_-1px_rgba(0,0,0,0.2)] rounded-md cursor-pointer text-[30px] md:text-[60px]'><IoMdArrowRoundBack onClick={backToAdminDash}/></div>
@@ -55,8 +39,7 @@ const ForwardComplaints = () => {
 
 
 
-        </main>
-        </div>
+        </AdminHeader>
         )}
         
         export default ForwardComplaints;

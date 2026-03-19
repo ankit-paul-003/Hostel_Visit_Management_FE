@@ -1,8 +1,11 @@
 import { useState } from "react";
+import axios from "axios";
 import Footer from "../componants/Footer";
 import Header from "../componants/Header";
 import "../styling/Login.css";
 import { useNavigate } from "react-router-dom";
+import { API_PATHS } from "../utils/apiPaths.js";
+import toast from "react-hot-toast";
 
 
 
@@ -27,25 +30,22 @@ const TeacherRegister = () => {
     e.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3000/api/auth/register-teacher", {
-        method: "POST",
+      const res = await axios.post(API_PATHS.AUTH.REGISTER, formData, {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(formData),
       });
 
-      const data = await response.json();
-
-      if (response.ok) {
-        alert(data.message || "Registration successful! Waiting for admin approval.");
-        navigate("/teacher-login");
-      } else {
-        alert(data.message || "Registration failed. Please try again.");
-      }
+      const data = res.data;
+      toast.success(data.message || "Registration successful! Waiting for admin approval.");
+      navigate("/teacher-login");
     } catch (error) {
       console.error("Registration error:", error);
-      alert("An error occurred. Please try again.");
+      const message =
+        error.response?.data?.message ||
+        (error.response?.data?.errors ? error.response.data.errors.join(" ") : null) ||
+        "An error occurred. Please try again.";
+      toast.error(message);
     }
   };
 

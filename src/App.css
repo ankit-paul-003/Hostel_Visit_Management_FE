@@ -85,27 +85,14 @@
 
   
   .profile {
-    flex-direction: column;   /* put name below icon */
-    align-items: center; 
+    display: flex;
+    flex-direction: row;   /* default for large screens */
+    align-items: center;
     font-size: 32px;
     cursor: pointer;
   }
-  .profile span {
-    font-size: 15px;
-    padding-right: 5px;
-    margin-top: 0px;
-    animation: blink 1.5s infinite;
-  }
-  
-  @keyframes blink {
-    0% { opacity: 1; }
-    50% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-  
+ 
 
-  
-  /* ===== Cards ===== */
   .dashboard-cards {
     display: flex;
     gap: 30px;
@@ -253,8 +240,65 @@
     background: #4f46e5;
   }
 
+  @keyframes wave {
+    0% { transform: rotate(0deg); }
+    10% { transform: rotate(14deg); }
+    20% { transform: rotate(-8deg); }
+    30% { transform: rotate(14deg); }
+    40% { transform: rotate(-4deg); }
+    50% { transform: rotate(10deg); }
+    60% { transform: rotate(0deg); }
+    100% { transform: rotate(0deg); }
+  }
+  
+  .wave-hand {
+    display: inline-block;
+    animation: wave 1.5s infinite;
+    transform-origin: 70% 70%;
+  }
+
+  /* Mobile sidebar text "wavy in" from RIGHT */
+  @keyframes mobileWaveInLeft {
+    0% {
+      opacity: 0;
+      transform: translateX(28px) rotate(6deg) skewX(10deg) translateY(2px);
+      filter: blur(0.5px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0) rotate(0deg) skewX(0deg) translateY(0);
+      filter: blur(0px);
+    }
+  }
+
+  .mobile-wave-hidden {
+    opacity: 0;
+    transform: translateX(28px) rotate(8deg) skewX(14deg) translateY(4px);
+    filter: blur(0.5px);
+  }
+
+  .mobile-wave-in {
+    animation-name: mobileWaveInLeft;
+    animation-duration: 650ms;
+    animation-timing-function: ease;
+    animation-fill-mode: both;
+    animation-iteration-count: 1;
+  }
+
+  .mobile-sidebar-box{
+    background: linear-gradient(180deg, #f3f4f6 0%, #e5e7eb 100%);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow:
+      -10px 0 18px rgba(4, 11, 233, 0.1),
+      0 12px 20px rgba(243, 39, 172, 0.14);
+  }
+
   /* ===== Mobile ===== */
   @media (max-width: 768px) {
+    body {
+      overflow-x: hidden;
+    }
+
     .dashboard-sidebar {
       display: none;
     }
@@ -273,10 +317,11 @@
     .dashboard-main{
       margin-left: 0;
       padding: 20px 10px;
+      overflow-x: hidden;
     }
     .profile{
       font-size: 22px;
-
+      flex-direction: column;
     }
   }
   
