@@ -16,7 +16,9 @@ const TeacherRegister = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    password: ""
+    password: "",
+    role: "teacher",
+    status: "approved"
   });
 
   const handleChange = (e) => {

@@ -12,15 +12,15 @@ const TeacherDashboard = () => {
   const navigate = useNavigate();
 
   const HostelReportForm = ()=> {
-    navigate("/fill-report")
+    navigate("fill-report")
   }
 
   const SubmissionDetails = ()=> {
-    navigate("/submission-report")
+    navigate("submission-report")
   }
 
   const ReportDetails = ()=> {
-    navigate("/view-report")
+    navigate("view-report")
   }
   
 

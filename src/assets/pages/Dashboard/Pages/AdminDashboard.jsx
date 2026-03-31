@@ -8,16 +8,20 @@ const AdminDashboard = () => {
   const navigate = useNavigate();
 
   const goToTeacherAddDelete = () => {
-    navigate("/TeacherAddDelete")
+    navigate("TeacherAddDelete")
   };
 
   const goToAdminAddDelete = () => {
-    navigate("/Admin-AddDelete")
+    navigate("Admin-AddDelete")
   };
 
   const goToComplaint = ()=>{
-    navigate("/foreard-cmp")
+    navigate("forward-complaints")
   }
+
+  const goToForwardContacts = () => {
+    navigate("forward-contacts");
+  };
   
 
 
@@ -49,18 +53,18 @@ const AdminDashboard = () => {
             <button onClick={goToTeacherAddDelete}>Start Now →</button>
           </div>
 
-          <div className="dashboard-card dark">
-            <span className="card-number">3</span>
-            <h3>Forms</h3>
-            <p>View & Download Form</p>
-            <button>Start Now →</button>
-          </div>
-
           <div className="dashboard-card red">
             <span className="card-number">4</span>
             <h3>Complaints</h3>
             <p>Forward complaint</p>
             <button onClick={goToComplaint}>Start Now →</button>
+          </div>
+
+          <div className="dashboard-card green">
+            <span className="card-number">5</span>
+            <h3>Forward Contacts</h3>
+            <p>Add / Edit / Delete</p>
+            <button onClick={goToForwardContacts}>Start Now →</button>
           </div>
         </div>
 
